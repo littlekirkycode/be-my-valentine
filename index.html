@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Question...</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #ffe0ec;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+            overflow: hidden;
+        }
+
+        .question-page { text-align: center; }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #c0392b;
+            margin-bottom: 10px;
+        }
+
+        .gif-container {
+            margin: 20px 0;
+            font-size: 6rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #e74c3c;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        #yesBtn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+
+        #yesBtn:hover { transform: scale(1.05); }
+
+        #noBtn {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+
+        .celebration {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .celebration h1 {
+            font-size: 3.5rem;
+            color: #c0392b;
+            animation: bounce 0.6s ease infinite alternate;
+        }
+
+        .celebration .big-heart {
+            font-size: 8rem;
+            animation: pulse 0.8s ease infinite alternate;
+        }
+
+        .celebration .subtext {
+            font-size: 1.5rem;
+            color: #e74c3c;
+            margin-top: 15px;
+        }
+
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 1.5rem;
+            animation: floatUp linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #noCounter {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #999;
+            min-height: 1.4em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="question-page" id="questionPage">
+        <h1>Will You Be My Valentine?</h1>
+        <div class="gif-container">🥺👉👈</div>
+        <p class="subtitle">please... pretty please...</p>
+        <div class="buttons">
+            <button id="yesBtn" onclick="sayYes()">Yes 💖</button>
+            <button id="noBtn" onmouseover="dodgeNo()" onclick="dodgeNo()">No</button>
+        </div>
+        <p id="noCounter"></p>
+    </div>
+
+    <div class="celebration" id="celebrationPage">
+        <h1>YAYYYYYY!!!</h1>
+        <div class="big-heart">💖</div>
+        <p class="subtext">I KNEW YOU'D SAY YES!!!</p>
+        <p style="font-size:3rem; margin-top:10px;">🥳🎉🥰</p>
+        <p style="margin-top:20px; color:#c0392b; font-size:1.1rem;">now u can't take it back lol</p>
+    </div>
+
+    <script>
+        let noAttempts = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const noCounter = document.getElementById('noCounter');
+
+        const messages = [
+            "",
+            "are u sure? 🥺",
+            "really really sure?? 😢",
+            "think again... 😭",
+            "okay the yes button is growing now",
+            "it's only gonna get bigger...",
+            "u cant escape love 💀",
+            "just click yes already omg",
+            "the no button fears for its life",
+            "bro PLEASE 😭😭😭",
+            "im literally begging",
+            "ok this is getting embarrassing... for YOU",
+        ];
+
+        function dodgeNo() {
+            noAttempts++;
+
+            yesBtn.style.fontSize = (1.2 + noAttempts * 0.3) + 'rem';
+            yesBtn.style.padding = (15 + noAttempts * 5) + 'px ' + (40 + noAttempts * 10) + 'px';
+
+            const noScale = Math.max(0.3, 1 - noAttempts * 0.1);
+            noBtn.style.transform = 'scale(' + noScale + ')';
+
+            if (noAttempts >= 3) {
+                const x = Math.random() * (window.innerWidth - 100);
+                const y = Math.random() * (window.innerHeight - 50);
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = x + 'px';
+                noBtn.style.top = y + 'px';
+                noBtn.style.zIndex = '999';
+            }
+
+            const msgIndex = Math.min(noAttempts, messages.length - 1);
+            noCounter.textContent = messages[msgIndex];
+
+            if (noAttempts >= 10) {
+                noBtn.style.display = 'none';
+                noCounter.textContent = "the no button has left the chat 💀";
+            }
+        }
+
+        function sayYes() {
+            document.getElementById('questionPage').style.display = 'none';
+            document.getElementById('celebrationPage').style.display = 'block';
+            document.body.style.background = 'linear-gradient(135deg, #ffe0ec, #ffb3c6, #ff8fab)';
+            spawnCelebrationHearts();
+        }
+
+        function spawnHearts() {
+            const bg = document.getElementById('heartsBg');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = ['💕', '💗', '💖', '❤️', '💘'][Math.floor(Math.random() * 5)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (4 + Math.random() * 6) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                heart.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+                bg.appendChild(heart);
+            }
+        }
+
+        function spawnCelebrationHearts() {
+            const bg = document.getElementById('heartsBg');
+            bg.innerHTML = '';
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = ['💕', '💗', '💖', '❤️', '🎉', '✨', '🥳'][Math.floor(Math.random() * 7)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (2 + Math.random() * 4) + 's';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+                bg.appendChild(heart);
+            }
+        }
+
+        spawnHearts();
+    </script>
+</body>
+</html>
